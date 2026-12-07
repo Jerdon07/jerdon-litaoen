@@ -3,7 +3,7 @@
 import { Badge } from "@/components/ui/badge"
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
-import { ProjectProps } from "@/lib/projects"
+import { ProjectProps } from "@/data/projects"
 import Image from "next/image"
 import Link from "next/link"
 import { useEffect, useState } from "react"

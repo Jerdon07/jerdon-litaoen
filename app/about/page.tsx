@@ -1,19 +1,19 @@
 'use client'
 
 import { useEffect, useRef, useState } from "react"
-import { AboutSectionProps, sections } from "@/lib/about"
+import { AboutSectionProps, sections } from "@/data/about"
 import { Badge } from "@/components/ui/badge"
-import { GeToKnowMeProps } from "@/lib/about/sections/get-to-know-me"
-import { TimelineProps } from "@/lib/about/sections/timeline"
-import { ToolProps } from "@/lib/about/sections/tools"
-import { CertificateProps } from '@/lib/about/sections/certificates'
-import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@/components/ui/item"
+import { GeToKnowMeProps } from "@/data/about/sections/get-to-know-me"
+import { TimelineProps } from "@/data/about/sections/timeline"
+import { ToolProps } from "@/data/about/sections/tools"
+import { CertificateProps } from '@/data/about/sections/certificates'
+import { Item, ItemActions, ItemContent, ItemDescription, ItemTitle } from "@/components/ui/item"
 import useActiveSection from "@/hooks/use-active-section"
-import { certificates } from "@/lib/about/sections/certificates"
+import { certificates } from "@/data/about/sections/certificates"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog"
 import useMobileNavigation from "@/hooks/use-mobile-navigation"
-import { ContactProps } from "@/lib/about/sections/contact"
+import { ContactProps } from "@/data/about/sections/contact"
 import Link from "next/link"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { cn } from "@/lib/utils"

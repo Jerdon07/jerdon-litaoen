@@ -1,5 +1,5 @@
 import ProjectCard from "./_components/project-card"
-import { ProjectProps, projects } from "@/lib/projects"
+import { ProjectProps, projects } from "@/data/projects"
 
 export default function Projects() {
 
