@@ -1,4 +1,4 @@
-import InsightCard from "@/components/cards/InsightCard"
+import InsightCard from "@/components/cards/insight-card"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { ScrollArea } from "@/components/ui/scroll-area"
