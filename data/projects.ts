@@ -1,5 +1,3 @@
-import { Banknote, BookOpenText, Cable, CalendarClock, ChartLine, FileInput, HeartHandshake, Layers, LucideIcon, LucideProps, Map, MapPinned, Shrub, Store, TrendingUp, UserKey, Warehouse, Zap } from "lucide-react";
-
 export interface ProjectProps {
     id: number
     title: string

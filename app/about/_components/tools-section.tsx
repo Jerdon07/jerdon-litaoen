@@ -1,4 +1,4 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { TechBadge } from "@/components/tech-badge"
 import { Level, ToolGroup } from "@/data/about/tools"
 

@@ -55,7 +55,7 @@ export default function Home() {
         {/* Headline */}
         <div className="sm:w-lg">
           <h1 className="text-4xl sm:text-5xl font-semibold text-foreground leading-tight">
-            Hi, I'm Jerdon.
+            {"Hi, I'm Jerdon."}
           </h1>
           <h2 className="text-lg sm:text-xl font-semibold text-primary leading-tight">
             Building scalable full-stack applications with a focus on robust backend architecture and clean code patterns.

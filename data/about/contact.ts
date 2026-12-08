@@ -2,7 +2,7 @@ export interface ContactProps {
     platform: string
     link: string
     iconClass: string
-}[]
+}
 
 export const contact: ContactProps[] = [
     {

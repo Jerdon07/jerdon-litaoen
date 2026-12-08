@@ -1,12 +1,8 @@
 import InsightCard from "@/components/cards/insight-card"
-import { Badge } from "@/components/ui/badge"
-import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { Separator } from "@/components/ui/separator"
 import { projects } from "@/data/projects"
 import { Award, Key, Sparkles, Target, TextAlignStart, Type } from "lucide-react"
-import Image from "next/image"
-import Link from "next/link"
 import { notFound } from "next/navigation"
 import ProjectSidebar from "./_components/project-sidebar"
 

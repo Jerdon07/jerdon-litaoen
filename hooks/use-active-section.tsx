@@ -27,7 +27,7 @@ const useActiveSection = <T extends { title: string }>(sections: T[]) => {
         })
 
         return () => observer.disconnect()
-    }, [])
+    })
 
     const scrollToSection = (id: string) => {
         const element = itemRefs.current[id]

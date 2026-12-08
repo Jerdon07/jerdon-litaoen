@@ -15,13 +15,7 @@ import useMobileNavigation from "@/hooks/use-mobile-navigation"
 import { ContactProps } from "@/data/about/contact"
 import Link from "next/link"
 import { ToolsSection } from "./_components/tools-section"
-
-interface AboutProps {
-    sections: {
-        title: string
-        content: any
-    }[]
-}
+import Image from "next/image"
 
 export default function About() {
     const {activeId, itemRefs, scrollToSection} = useActiveSection(sections)
@@ -197,8 +191,12 @@ export default function About() {
                     <DialogTitle className="sr-only">
                         {selectedCertificate?.title}
                     </DialogTitle>
-                    <img 
-                        src={selectedCertificate?.image} alt="" />
+                    { selectedCertificate && (
+                        <Image
+                            src={selectedCertificate.image}
+                            alt=""
+                        />  
+                        ) }
                 </DialogContent>
             </Dialog>
         </div>
