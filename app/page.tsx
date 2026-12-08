@@ -1,4 +1,6 @@
+import { TechIcon } from "@/components/tech-icon";
 import { Badge } from "@/components/ui/badge";
+import { homeStack } from "@/data/home";
 import { Award } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -105,17 +107,13 @@ export default function Home() {
         </div>
 
         {/* Tech icons */}
-        <div className="flex items-center flex-wrap gap-2.5">
-          {technologies.map((tech) => (
-            <div
-              key={tech.name}
-              title={tech.name}
-              className="group flex items-center justify-center w-10 h-10 rounded-lg backdrop-blur-sm transition-all duration-200"
-            >
-              <i className={`${tech.iconClass} text-4xl`} />
-            </div>
+      <div className="flex items-center flex-wrap gap-2.5">
+          {homeStack.map((tech) => (
+              <div key={tech} className="flex size-10 items-center justify-center">
+                  <TechIcon tech={tech} className="text-4xl" />
+              </div>
           ))}
-        </div>
+      </div>
 
         {/* CTAs */}
         <div className="flex items-center gap-3">
