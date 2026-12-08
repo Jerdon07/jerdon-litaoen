@@ -1,22 +1,20 @@
 'use client'
 
-import { useEffect, useRef, useState } from "react"
+import { useState } from "react"
 import { AboutSectionProps, sections } from "@/data/about"
 import { Badge } from "@/components/ui/badge"
-import { GeToKnowMeProps } from "@/data/about/sections/get-to-know-me"
-import { TimelineProps } from "@/data/about/sections/timeline"
-import { ToolProps } from "@/data/about/sections/tools"
-import { CertificateProps } from '@/data/about/sections/certificates'
+import { GeToKnowMeProps } from "@/data/about/get-to-know-me"
+import { TimelineProps } from "@/data/about/timeline"
+import { CertificateProps } from '@/data/about/certificates'
 import { Item, ItemActions, ItemContent, ItemDescription, ItemTitle } from "@/components/ui/item"
 import useActiveSection from "@/hooks/use-active-section"
-import { certificates } from "@/data/about/sections/certificates"
+import { certificates } from "@/data/about/certificates"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog"
 import useMobileNavigation from "@/hooks/use-mobile-navigation"
-import { ContactProps } from "@/data/about/sections/contact"
+import { ContactProps } from "@/data/about/contact"
 import Link from "next/link"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { cn } from "@/lib/utils"
+import { ToolsSection } from "./_components/tools-section"
 
 interface AboutProps {
     sections: {
@@ -146,39 +144,7 @@ export default function About() {
                                     )}
 
                                     {section.title === 'Tech Tools' && (
-                                        <div className="space-y-4 py-6">
-                                            {section.content.map((skill: ToolProps) => {
-                                                const Icon = skill.icon
-                                                return (
-                                                    <Card key={skill.id}>
-                                                        <CardHeader>
-                                                            <CardTitle className="flex items-center gap-3">
-                                                                <Icon className="size-5 shrink-0" />
-                                                                {skill.title}
-                                                            </CardTitle>
-                                                            <CardDescription>{skill.description}</CardDescription>
-                                                        </CardHeader>
-
-                                                        <CardContent className="flex flex-wrap gap-2">
-                                                            {skill.tools.map((tool) => (
-                                                                <Badge
-                                                                    key={tool.name}
-                                                                    title={tool.level}
-                                                                    className={cn(
-                                                                        tool.color,
-                                                                        "px-2 py-1",
-                                                                        tool.level === "learning" &&
-                                                                            "opacity-45 border border-dashed border-current"
-                                                                    )}
-                                                                >
-                                                                    {tool.name}
-                                                                </Badge>
-                                                            ))}
-                                                        </CardContent>
-                                                    </Card>
-                                                )
-                                            })}
-                                        </div>
+                                        <ToolsSection groups={section.content} />
                                     )}
 
                                     {section.title === "Contact Me" && (
