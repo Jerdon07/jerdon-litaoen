@@ -1,8 +1,8 @@
-import { certificates } from "./sections/certificates";
-import { contact } from "./sections/contact";
-import { myLife } from "./sections/get-to-know-me";
-import { ToolProps, tools } from "./sections/tools";
-import { timelineData } from "./sections/timeline";
+import { certificates } from "./certificates";
+import { contact } from "./contact";
+import { myLife } from "./get-to-know-me";
+import { ToolProps, tools } from "./tools";
+import { timelineData } from "./timeline";
 
 export interface AboutSectionProps {
     title: string
