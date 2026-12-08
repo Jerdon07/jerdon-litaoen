@@ -5,20 +5,6 @@ import { Award } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
-interface TechItem {
-  name: string;
-  iconClass: string;
-}
-
-const technologies: TechItem[] = [
-  { name: "Laravel",    iconClass: "devicon-laravel-plain colored"    },
-  { name: "Vue",        iconClass: "devicon-vuejs-plain colored"      },
-  { name: "React",      iconClass: "devicon-react-plain colored"      },
-  { name: "Inertia",    iconClass: "devicon-inertiajs-plain colored"  },
-  { name: "PostgreSQL", iconClass: "devicon-postgresql-plain colored" },
-  { name: "Figma",      iconClass: "devicon-figma-plain colored"      },
-];
-
 export default function Home() {
   return (
     <div className="relative flex-1 overflow-hidden flex flex-col justify-center lg:block">
