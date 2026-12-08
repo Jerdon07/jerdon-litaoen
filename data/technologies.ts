@@ -45,6 +45,10 @@ export const technologies = {
 
 export type TechKey = keyof typeof technologies
 
+export type IconTechKey = {
+  [K in TechKey]: (typeof technologies)[K] extends { devicon: string } ? K : never
+}[TechKey]
+
 export function getTech(key: TechKey): Technology {
   return technologies[key]
 }
