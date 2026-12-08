@@ -1,7 +1,7 @@
 import { certificates } from "./certificates";
 import { contact } from "./contact";
 import { myLife } from "./get-to-know-me";
-import { ToolProps, tools } from "./tools";
+import { tools } from "./tools";
 import { timelineData } from "./timeline";
 
 export interface AboutSectionProps {
