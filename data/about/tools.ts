@@ -1,5 +1,5 @@
-import { TechKey } from "@/data/technologies"
-import { Server, MonitorSmartphone, Workflow, LucideIcon } from "lucide-react"
+import { Server, MonitorSmartphone, Workflow, type LucideIcon } from "lucide-react"
+import type { TechKey } from "@/data/technologies"
 
 export const LEVELS = ["learning", "proficient", "advanced"] as const
 export type Level = (typeof LEVELS)[number]
@@ -10,44 +10,43 @@ export interface ToolEntry {
 }
 
 export interface ToolGroup {
-    id: number
     title: string
+    description: string
     icon: LucideIcon
     tools: ToolEntry[]
 }
 
-export const tools: ToolGroup[] = [
+export const toolGroups: ToolGroup[] = [
     {
-        id: 1,
-        title: "Backend",
+        title: "Backend & Core Architecture",
+        description: "Building structured server-side logic, ensuring data integrity, and applying clean architectural patterns to keep systems maintainable.",
         icon: Server,
         tools: [
-            { tech: "laravel", level: "proficient" },
-            { tech: "nextjs", level: "learning" },
+            { tech: "laravel",  level: "proficient" },
+            { tech: "nextjs",   level: "learning" },
             { tech: "supabase", level: "learning" },
-            { tech: "dotnet", level: "learning" },
         ],
     }, {
-        id: 2,
-        title: "Frontend",
+        title: "Frontend & Reactive UI",
+        description: "Developing responsive, component-driven user interfaces and managing application state across single-page architectures.",
         icon: MonitorSmartphone,
         tools: [
-            { tech: "vue", level: "proficient" },
-            { tech: "react", level: "proficient" },
-            { tech: "inertia", level: "proficient" },
+            { tech: "vue",        level: "proficient" },
+            { tech: "react",      level: "proficient" },
+            { tech: "inertia",    level: "proficient" },
             { tech: "typescript", level: "proficient" },
-            { tech: "tailwind", level: "proficient" },
+            { tech: "tailwind",   level: "proficient" },
         ],
     }, {
-        id: 3,
-        title: "Workflows",
+        title: "Tooling & Workflow",
+        description: "Optimizing the local development environment for quick iterations using lightweight tools, version control, and testing frameworks.",
         icon: Workflow,
         tools: [
-            { tech: "git", level: "proficient" },
-            { tech: "bun", level: "learning" },
+            { tech: "git",      level: "proficient" },
+            { tech: "bun",      level: "learning" },
             { tech: "composer", level: "proficient" },
-            { tech: "postman", level: "learning" },
-            { tech: "pest", level: "proficient" },
+            { tech: "postman",  level: "learning" },
+            { tech: "pest",     level: "proficient" },
         ],
-    }
+    },
 ]

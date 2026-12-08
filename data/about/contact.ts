@@ -1,21 +1,27 @@
-export interface ContactProps {
+import { Mail, type LucideIcon } from "lucide-react"
+
+export type ContactIcon =
+    | { kind: "devicon"; className: string }
+    | { kind: "lucide"; Icon: LucideIcon }
+
+export interface ContactLink {
     platform: string
-    link: string
-    iconClass: string
+    href: string
+    icon: ContactIcon
 }
 
-export const contact: ContactProps[] = [
+export const contact: ContactLink[] = [
     {
         platform: "GitHub",
-        link: "https://github.com/Jerdon07",
-        iconClass: 'devicon-github-original'
+        href: "https://github.com/Jerdon07",
+        icon: { kind: "devicon", className: "devicon-github-original" },
     }, {
-        platform: "Google",
-        link: "https://mail.google.com/mail/?view=cm&to=jdlitaoen@gmail.com",
-        iconClass: 'devicon-chrome-plain'
+        platform: "Email",
+        href: "mailto:jdlitaoen@gmail.com",
+        icon: { kind: "lucide", Icon: Mail },
     }, {
         platform: "LinkedIn",
-        link: "https://www.linkedin.com/in/jerdon-litaoen/",
-        iconClass: 'devicon-linkedin-plain'
-    }
+        href: "https://www.linkedin.com/in/jerdon-litaoen/",
+        icon: { kind: "devicon", className: "devicon-linkedin-plain" },
+    },
 ]

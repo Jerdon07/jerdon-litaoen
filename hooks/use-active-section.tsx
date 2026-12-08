@@ -1,43 +1,37 @@
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useState } from "react"
 
-const useActiveSection = <T extends { title: string }>(sections: T[]) => {
-    const [activeId, setActiveId] = useState(sections[0].title ?? '')
-    const itemRefs = useRef<{ [key: string]: HTMLElement | null }>({})
+export function useActiveSection(slugs: string[]): string {
+    const [activeSlug, setActiveSlug] = useState(slugs[0] ?? "")
+
+    const slugsKey = slugs.join("|")
 
     useEffect(() => {
-        const observerOptions = {
-            root: null,
-            rootMargin: '-20% 0px -60% 0px',
-            threshold: 0,
-        }
+        const ids = slugsKey.split("|").filter(Boolean)
+        const elements = ids
+            .map((id) => document.getElementById(id))
+            .filter((el): el is HTMLElement => el !== null)
 
-        const observerCallback = (entries: IntersectionObserverEntry[]) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    setActiveId(entry.target.id)
+        if (elements.length === 0) return
+
+        const visible = new Set<string>()
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                for (const entry of entries) {
+                    if (entry.isIntersecting) visible.add(entry.target.id)
+                    else visible.delete(entry.target.id)
                 }
-            })
-        }
 
-        const observer = new IntersectionObserver(observerCallback, observerOptions)
+                const current = ids.find((id) => visible.has(id))
+                if (current) setActiveSlug(current)
+            },
+            { rootMargin: "-20% 0px -70% 0px" },
+        )
 
-        sections.forEach((item) => {
-            const element = itemRefs.current[item.title]
-            if (element) observer.observe(element)
-        })
+        elements.forEach((el) => observer.observe(el))
 
         return () => observer.disconnect()
-    })
+    }, [slugsKey])
 
-    const scrollToSection = (id: string) => {
-        const element = itemRefs.current[id]
-
-        if (element) {
-            element.scrollIntoView()
-        }
-    }
-
-    return { activeId, itemRefs, scrollToSection };
+    return activeSlug
 }
-
-export default useActiveSection;
