@@ -1,10 +1,11 @@
 import InsightCard from "@/components/cards/insight-card"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { Separator } from "@/components/ui/separator"
-import { projects } from "@/data/projects"
 import { Award, Key, Sparkles, Target, TextAlignStart, Type } from "lucide-react"
 import { notFound } from "next/navigation"
 import ProjectSidebar from "./_components/project-sidebar"
+import { ComplexProjectCard } from "../_components/complex-project-card"
+import { complexProjects } from "@/data/projects/complex-projects"
 
 interface PageProps {
     params: Promise<{
@@ -15,7 +16,7 @@ interface PageProps {
 export default async function Show({ params }: PageProps) {
     const { id } = await params
 
-    const project = projects.find(
+    const project = complexProjects.find(
         p => p.id === Number(id)
     )
 
@@ -23,15 +24,15 @@ export default async function Show({ params }: PageProps) {
 
     return (
         <div className="md:mx-12 my-4 font-semibold space-y-6 cursor-default">
-            <div className="grid md:grid-cols-3 gap-10">
+            <div className="grid md:grid-cols-12 gap-10">
 
                 {/* Sidebar */}
-                <div className="col-span-1 bg-sidebar">
-                    <ProjectSidebar project={project} />
+                <div className="col-span-1 md:col-span-5 bg-sidebar">
+                    <ComplexProjectCard project={project} />
                 </div>
 
                 {/* Main */}
-                <ScrollArea className="rounded md:max-h-[80vh] p-4 border md:col-span-2">
+                <ScrollArea className="rounded md:max-h-[80vh] p-4 border md:col-span-7">
                     <div className="space-y-4 text-foreground/80">
 
                         {/* Subtitle */}

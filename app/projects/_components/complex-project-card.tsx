@@ -13,17 +13,14 @@ import {
     Ghost,
 } from "lucide-react"
 import Image from "next/image"
-import Link from "next/link"
+import { ComplexProjectModal } from "./complex-project-modal"
 
 export const ComplexProjectCard = ({
     project,
 }: {
     project: ComplexProjectProps
 }) => (
-    <Link
-        href={`/projects/${project.id}`}
-        className="block h-full rounded shadow"
-    >
+    <ComplexProjectModal project={project} >
         <Card className="relative mx-auto flex h-full w-full flex-col overflow-visible rounded border pt-0">
 
             {/* Image */}
@@ -45,7 +42,6 @@ export const ComplexProjectCard = ({
 
             {/* Content */}
             <CardHeader className="flex flex-1 flex-col">
-
                 <CardTitle className="flex min-h-16 w-full items-start justify-between gap-2">
                     <span className="flex min-w-0 flex-1 items-center gap-2">
                         <span className="line-clamp-2">
@@ -69,8 +65,7 @@ export const ComplexProjectCard = ({
                 <CardDescription className="min-h-20 line-clamp-4">
                     {project.description}
                 </CardDescription>
-
             </CardHeader>
         </Card>
-    </Link>
+    </ComplexProjectModal>
 )

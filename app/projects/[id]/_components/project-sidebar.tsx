@@ -1,5 +1,6 @@
 'use client'
 
+import { TechBadge } from "@/components/tech-badge"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
@@ -62,16 +63,8 @@ const ProjectSidebar = ({project}: ProjectSidebarProps) => {
                 </CardTitle>
                 
                 <CardDescription className="space-x-2">
-                    {project.stack.map((stack) => (
-                        <Badge
-                            key={stack.name}
-                            className={`
-                                ${stack.color}
-                                text-foreground px-1
-                            `}
-                        >
-                            {stack.name}
-                        </Badge>
+                    {project.tech.map((tech) => (
+                        <TechBadge key={tech} tech={tech} />
                     ))}
                 </CardDescription>
 
