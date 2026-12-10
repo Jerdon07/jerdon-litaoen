@@ -1,23 +1,45 @@
-import ProjectCard from "./_components/project-card"
-import { ProjectProps, projects } from "@/data/projects"
+
+import { complexProjects } from "@/data/projects/complex-projects";
+import { fundamentalProjects } from "@/data/projects/fundamental-projects";
+import { ComplexProjectCard } from "./_components/complex-project-card";
+import { FundamentalProjectCard } from "./_components/fundamental-project-card";
 
 export default function Projects() {
-
     return (
-        <div className="flex flex-col justify-center items-center p-3 md:px-50">
-            <div className="my-5 flex-0 text-center w-full md:w-2/3 space-y-4">
-                <h1 className="text-2xl font-bold">My Personal and Team Projects</h1>
-                <h3 className="text-zinc-400 leading-relaxed">A showcase of my personal and collaborative work.</h3>
-            </div>
+        <main className="mx-auto w-full max-w-6xl space-y-10 px-4 pt-10">
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-10 overflow-hidden flex-1 w-full md:w-[80%] items-stretch">
-                {projects.map((project: ProjectProps) => (
-                    <ProjectCard 
-                        key={project.id}
-                        project={project} 
-                    />
-                ))}
-            </div>
-        </div>
-    )
+            {/* Complex projects */}
+            <section className="space-y-4">
+                <h2 className="text-2xl font-semibold">
+                    Complex Projects
+                </h2>
+
+                <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
+                    {complexProjects.map((project) => (
+                        <ComplexProjectCard
+                            key={project.id}
+                            project={project}
+                        />
+                    ))}
+                </div>
+            </section>
+
+            {/* Fundamental projects */}
+            <section className="space-y-4">
+                <h2 className="text-2xl font-semibold">
+                    Fundamental Projects
+                </h2>
+
+                <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
+                    {fundamentalProjects.map((project) => (
+                        <FundamentalProjectCard
+                            key={project.id}
+                            project={project}
+                        />
+                    ))}
+                </div>
+            </section>
+
+        </main>
+    );
 }
