@@ -1,11 +1,9 @@
 
 import { TechBadge } from "@/components/tech-badge"
-import { Badge } from "@/components/ui/badge"
 import {
     Dialog,
     DialogClose,
     DialogContent,
-    DialogDescription,
     DialogFooter,
     DialogHeader,
     DialogTitle,
@@ -13,12 +11,7 @@ import {
 } from "@/components/ui/dialog"
 import { ComplexProjectProps } from "@/data/projects/complex-projects"
 import { SiGithub } from "@icons-pack/react-simple-icons"
-import {
-    CircleCheckBig,
-    CircleDashed,
-    Ghost,
-    ExternalLink,
-} from "lucide-react"
+import { ExternalLink } from "lucide-react"
 import Image from "next/image"
 import { ReactNode } from "react"
 
@@ -27,135 +20,116 @@ interface ComplexProjectModalProps {
     children: ReactNode
 }
 
-const statusConfig = {
-    completed: {
-        label: "Completed",
-        icon: CircleCheckBig,
-    },
-    "in-progress": {
-        label: "In Progress",
-        icon: CircleDashed,
-    },
-    archived: {
-        label: "Archived",
-        icon: Ghost,
-    },
-}
-
 export const ComplexProjectModal = ({
     project,
     children,
-}: ComplexProjectModalProps) => {
-    const status = statusConfig[project.status]
+}: ComplexProjectModalProps) => (
+    <Dialog>
+        <DialogTrigger asChild>
+            {children}
+        </DialogTrigger>
 
-    return (
-        <Dialog>
-            <DialogTrigger asChild>
-                {children}
-            </DialogTrigger>
+        <DialogContent className="max-h-[90vh] max-w-3xl">
+            {/* Header */}
+            <DialogHeader>
+                <DialogTitle className="text-2xl">
+                    {project.title}
+                </DialogTitle>
+            </DialogHeader>
 
-            <DialogContent className="max-h-[90vh] max-w-3xl">
-                {/* Header */}
-                <DialogHeader>
-                    <DialogTitle className="text-2xl">
-                        {project.title}
-                    </DialogTitle>
-                </DialogHeader>
+            <div className="-mx-4 space-y-4 no-scrollbar max-h-[50vh] overflow-y-auto px-4">
 
-                <div className="-mx-4 space-y-4 no-scrollbar max-h-[50vh] overflow-y-auto px-4">
+                {/* Project Information */}
+                <section>
+                    <p>
+                        {project.description} Worked as a {project.role}.{" "}
+                        {project.completedAt &&
+                            `Completed at ${new Date(`${project.completedAt}T00:00:00`).toLocaleDateString(
+                            "en-US",
+                            {
+                                year: "numeric",
+                                month: "long",
+                                day: "numeric",
+                            }
+                            )}`}
+                        </p>
+                </section>
 
-                    {/* Project Information */}
-                    <section>
-                        <p>
-                            {project.description} Worked as a {project.role}.{" "}
-                            {project.completedAt &&
-                                `Completed at ${new Date(`${project.completedAt}T00:00:00`).toLocaleDateString(
-                                "en-US",
-                                {
-                                    year: "numeric",
-                                    month: "long",
-                                    day: "numeric",
-                                }
-                                )}`}
-                            </p>
+                {/* Technologies */}
+                <section className="space-y-3">
+                    <h3 className="font-semibold">Technologies Used</h3>
+
+                    <div className="flex flex-wrap gap-2">
+                        {project.technologies.map((tech) => (
+                            <TechBadge key={tech} tech={tech} />
+                        ))}
+                    </div>
+                </section>
+
+                {/* Features */}
+                <section className="space-y-4">
+                    <h3 className="font-semibold">Key Features</h3>
+
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                        {project.features.map((feature, index) => (
+                            <div
+                                key={`${feature.title}-${index}`}
+                                className="space-y-2"
+                            >
+                                {feature.image && (
+                                    <div className="relative aspect-video overflow-hidden rounded-lg border">
+                                        <Image
+                                            src={feature.image}
+                                            alt={feature.title}
+                                            fill
+                                            sizes="(max-width: 640px) 100vw, 50vw"
+                                            className="object-cover"
+                                        />
+                                    </div>
+                                )}
+
+                                <p className="text-sm font-medium">
+                                    {feature.title}
+                                </p>
+                            </div>
+                        ))}
+                    </div>
+                </section>
+
+                {/* External Links */}
+                {(project.repositoryUrl || project.liveUrl) && (
+                    <section className="flex flex-wrap gap-3 border-t pt-4">
+                        {project.repositoryUrl && (
+                            <a
+                                href={project.repositoryUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm text-primary-foreground hover:opacity-90"
+                            >
+                                <SiGithub className="size-4" />
+                                Repository
+                                <ExternalLink className="size-3" />
+                            </a>
+                        )}
+
+                        {project.liveUrl && (
+                            <a
+                                href={project.liveUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-2 rounded-md border px-4 py-2 text-sm hover:bg-accent"
+                            >
+                                Live Demo
+                                <ExternalLink className="size-3" />
+                            </a>
+                        )}
                     </section>
+                )}
+            </div>
 
-                    {/* Technologies */}
-                    <section className="space-y-3">
-                        <h3 className="font-semibold">Technologies Used</h3>
-
-                        <div className="flex flex-wrap gap-2">
-                            {project.technologies.map((tech) => (
-                                <TechBadge key={tech} tech={tech} />
-                            ))}
-                        </div>
-                    </section>
-
-                    {/* Features */}
-                    <section className="space-y-4">
-                        <h3 className="font-semibold">Key Features</h3>
-
-                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                            {project.features.map((feature, index) => (
-                                <div
-                                    key={`${feature.title}-${index}`}
-                                    className="space-y-2"
-                                >
-                                    {feature.image && (
-                                        <div className="relative aspect-video overflow-hidden rounded-lg border">
-                                            <Image
-                                                src={feature.image}
-                                                alt={feature.title}
-                                                fill
-                                                sizes="(max-width: 640px) 100vw, 50vw"
-                                                className="object-cover"
-                                            />
-                                        </div>
-                                    )}
-
-                                    <p className="text-sm font-medium">
-                                        {feature.title}
-                                    </p>
-                                </div>
-                            ))}
-                        </div>
-                    </section>
-
-                    {/* External Links */}
-                    {(project.repositoryUrl || project.liveUrl) && (
-                        <section className="flex flex-wrap gap-3 border-t pt-4">
-                            {project.repositoryUrl && (
-                                <a
-                                    href={project.repositoryUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm text-primary-foreground hover:opacity-90"
-                                >
-                                    <SiGithub className="size-4" />
-                                    Repository
-                                    <ExternalLink className="size-3" />
-                                </a>
-                            )}
-
-                            {project.liveUrl && (
-                                <a
-                                    href={project.liveUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-2 rounded-md border px-4 py-2 text-sm hover:bg-accent"
-                                >
-                                    Live Demo
-                                    <ExternalLink className="size-3" />
-                                </a>
-                            )}
-                        </section>
-                    )}
-                </div>
-
-                <DialogFooter>
-                    <DialogClose>Close</DialogClose>
-                </DialogFooter>
-            </DialogContent>
-        </Dialog>
-    )
-}
+            <DialogFooter>
+                <DialogClose>Close</DialogClose>
+            </DialogFooter>
+        </DialogContent>
+    </Dialog>
+)
