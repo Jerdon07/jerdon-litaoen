@@ -66,85 +66,70 @@ export const FundamentalProjectModal = ({
                     <DialogTitle className="text-2xl">
                         {project.title}
                     </DialogTitle>
-
-                    <DialogDescription>
-                        {project.description}
-                    </DialogDescription>
                 </DialogHeader>
 
-                {/* Thumbnail */}
-                <div className="relative aspect-video w-full overflow-hidden rounded-lg">
-                    <Image
-                        src={project.image}
-                        alt={`${project.title} project preview`}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 672px"
-                        className="object-cover"
-                    />
-                </div>
+                <div className="-mx-4 space-y-4 no-scrollbar max-h-[50vh] overflow-y-auto px-4">
 
-                {/* Project Information */}
-                {project.completedAt && (
-                    <section className="space-y-1">
-                        <h4 className="text-sm font-semibold text-muted-foreground">
-                            Completed At
-                        </h4>
-
-                        <p className="text-sm">
-                            {new Date(
-                                `${project.completedAt}T00:00:00`
-                            ).toLocaleDateString("en-US", {
-                                year: "numeric",
-                                month: "long",
-                                day: "numeric",
-                            })}
-                        </p>
+                    {/* Project Information */}
+                    <section>
+                        <p>
+                            {project.description}{" "}
+                            {project.completedAt &&
+                                `Completed at ${new Date(`${project.completedAt}T00:00:00`).toLocaleDateString(
+                                "en-US",
+                                {
+                                    year: "numeric",
+                                    month: "long",
+                                    day: "numeric",
+                                }
+                                )}`}
+                            </p>
                     </section>
-                )}
 
-                {/* Technologies */}
-                <section className="space-y-3">
-                    <h3 className="font-semibold">Technologies Used</h3>
+                    {/* Technologies */}
+                    <section className="space-y-3">
+                        <h3 className="font-semibold">Technologies Used</h3>
 
-                    <div className="flex flex-wrap gap-2">
-                        {project.technologies.map((tech) => (
-                            <TechBadge key={tech} tech={tech} />
-                        ))}
-                    </div>
-                </section>
+                        <div className="flex flex-wrap gap-2">
+                            {project.technologies.map((tech) => (
+                                <TechBadge key={tech} tech={tech} />
+                            ))}
+                        </div>
+                    </section>
 
-                {/* Concepts */}
-                <section className="space-y-3">
-                    <h3 className="font-semibold">
-                        Concepts & Skills Practiced
-                    </h3>
+                    {/* Concepts */}
+                    <section className="space-y-3">
+                        <h3 className="font-semibold">
+                            Concepts & Skills Practiced
+                        </h3>
 
-                    <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                        {project.concepts.map((concept) => (
-                            <li
-                                key={concept}
-                                className="flex items-start gap-2 text-sm text-muted-foreground"
-                            >
-                                <CircleCheckBig className="mt-0.5 size-4 shrink-0 text-primary" />
-                                {concept}
-                            </li>
-                        ))}
-                    </ul>
-                </section>
+                        <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                            {project.concepts.map((concept) => (
+                                <li
+                                    key={concept}
+                                    className="flex items-start gap-2 text-sm text-muted-foreground"
+                                >
+                                    <CircleCheckBig className="mt-0.5 size-4 shrink-0 text-primary" />
+                                    {concept}
+                                </li>
+                            ))}
+                        </ul>
+                    </section>
 
-                {/* Repository */}
-                <section className="border-t pt-4">
-                    <a
-                        href={project.repositoryUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm text-primary-foreground hover:opacity-90"
-                    >
-                        <SiGithub className="size-4" />
-                        View Repository
-                        <ExternalLink className="size-3" />
-                    </a>
-                </section>
+                    {/* Repository */}
+                    <section className="border-t pt-4">
+                        <a
+                            href={project.repositoryUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm text-primary-foreground hover:opacity-90"
+                        >
+                            <SiGithub className="size-4" />
+                            View Repository
+                            <ExternalLink className="size-3" />
+                        </a>
+                    </section>
+                </div>
             </DialogContent>
         </Dialog>
     )
