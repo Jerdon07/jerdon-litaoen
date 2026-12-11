@@ -22,7 +22,10 @@ export const toolGroups: ToolGroup[] = [
         description: "Building structured server-side logic, ensuring data integrity, and applying clean architectural patterns to keep systems maintainable.",
         icon: Server,
         tools: [
+            { tech: "php",      level: "advanced" },
+            { tech: "csharp",   level: "proficient" },
             { tech: "laravel",  level: "proficient" },
+            { tech: "dotnet",   level: "learning" },
             { tech: "nextjs",   level: "learning" },
             { tech: "supabase", level: "learning" },
         ],
@@ -31,10 +34,11 @@ export const toolGroups: ToolGroup[] = [
         description: "Developing responsive, component-driven user interfaces and managing application state across single-page architectures.",
         icon: MonitorSmartphone,
         tools: [
-            { tech: "vue",        level: "proficient" },
-            { tech: "react",      level: "proficient" },
-            { tech: "inertia",    level: "proficient" },
+            { tech: "javascript", level: "proficient" },
             { tech: "typescript", level: "proficient" },
+            { tech: "react",      level: "proficient" },
+            { tech: "vue",        level: "proficient" },
+            { tech: "inertia",    level: "proficient" },
             { tech: "tailwind",   level: "proficient" },
         ],
     }, {
@@ -43,10 +47,10 @@ export const toolGroups: ToolGroup[] = [
         icon: Workflow,
         tools: [
             { tech: "git",      level: "proficient" },
-            { tech: "bun",      level: "learning" },
             { tech: "composer", level: "proficient" },
-            { tech: "postman",  level: "learning" },
             { tech: "pest",     level: "proficient" },
+            { tech: "bun",      level: "learning" },
+            { tech: "postman",  level: "learning" },
         ],
     },
 ]
