@@ -42,7 +42,7 @@ export const ComplexProjectCard = ({
 
             {/* Content */}
             <CardHeader className="flex flex-1 flex-col">
-                <CardTitle className="flex min-h-16 w-full items-start justify-between gap-2">
+                <CardTitle className="flex w-full items-start justify-between gap-2">
                     <span className="flex min-w-0 flex-1 items-center gap-2">
                         <span className="line-clamp-2">
                             {project.title}
@@ -61,10 +61,6 @@ export const ComplexProjectCard = ({
                         {project.role}
                     </Badge>
                 </CardTitle>
-
-                <CardDescription className="min-h-20 line-clamp-4">
-                    {project.description}
-                </CardDescription>
             </CardHeader>
         </Card>
     </ComplexProjectModal>
